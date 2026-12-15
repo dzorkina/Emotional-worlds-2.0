@@ -1,0 +1,4 @@
+Flask>=3,<4
+flask-cors>=4,<7
+transformers>=4.40,<5
+torch>=2,<3
