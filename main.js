@@ -2,8 +2,29 @@ const entry = document.querySelector('#entry');
 const message = document.querySelector('#message');
 const send = entry.querySelector('[type=submit]');
 const statusText = entry.querySelector('.status');
-const offlineButton = document.querySelector('#offline');
-let offline = location.protocol === 'file:';
+const examples = document.querySelector('#examples');
+const testToggle = document.querySelector('#testToggle');
+const example = document.querySelector('#example');
+const localMode = location.protocol === 'file:' || location.hostname.endsWith('.github.io');
+let offline = localMode;
+
+function toggleExamples(open) {
+  examples.hidden = !open;
+  testToggle.setAttribute('aria-expanded', String(open));
+  testToggle.textContent = open ? 'Close examples' : 'Test phrases';
+  offline = open || localMode;
+  showMode();
+}
+testToggle.onclick = () => {
+  toggleExamples(examples.hidden);
+  if (!examples.hidden) example.focus();
+};
+example.addEventListener('change', event => {
+  if (event.target.value) {
+    message.value = event.target.value;
+    message.focus();
+  }
+});
 function showMode() {
   document.querySelector('#mode').textContent = offline
     ? 'Offline edition · Matches English phrases on this device.'
@@ -33,8 +54,8 @@ function offlineMatch(text) {
   }
   return {world:'sky',via:'default'};
 }
-showMode();
-offlineButton.onclick = () => {offline=true;offlineButton.hidden=true;showMode();entry.requestSubmit();};
+toggleExamples(new URLSearchParams(location.search).get('mode') === 'test');
+
 entry.addEventListener('submit',async event => {
   event.preventDefault();
   const text=message.value.trim();
@@ -50,8 +71,8 @@ entry.addEventListener('submit',async event => {
     if(!Object.hasOwn(guide.worlds,data.world))throw new Error();
     enterWorld(data.world,data.self_harm?'support':'model');
   }catch{
-    statusText.textContent='The model is unavailable. Retry or use this message with offline phrase matching.';
-    offlineButton.hidden=false;
+    const match = offlineMatch(text);
+    enterWorld(match.world, match.via);
   }finally{send.disabled=false;}
 });
 message.addEventListener('keydown',event=>{

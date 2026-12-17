@@ -1,7 +1,19 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#e9f4fc"><title>Home · Emotional Worlds</title><link rel="manifest" href="site.webmanifest"><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="studio.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#e9f4fc"><title>Home · Emotional Worlds</title><link rel="manifest" href="site.webmanifest"><link rel="icon" href="favicon.ico"><link rel="stylesheet" href="studio.css?v=form-controls"></head>
 <body><a class="skip" href="#content">Skip to content</a><header><div class="bar"><a class="brand" href="index.html">Emotional Worlds</a><nav aria-label="Main navigation"><a href="index.html" aria-current="page">Home</a><a href="worlds.html">Worlds</a><a href="who.html">About</a><a href="feedback.html">Feedback</a></nav></div></header>
 <main id="content"><section class="hero"><div class="wrap"><div class="intro"><h1>Where words<br>become worlds.</h1><p>Write a sentence about your day, and we’ll suggest a landscape to explore.</p>
-<form id="entry"><label for="message">How are you feeling?</label><textarea id="message" maxlength="2000" rows="3" required placeholder="Today I felt…"></textarea><div class="formline"><button type="submit">Find my world <span aria-hidden="true">→</span></button><small>Write in English</small></div><p class="status" role="status"></p><button class="secondary" type="button" id="offline" hidden>Use phrase matching instead</button></form><p class="mode" id="mode"></p></div></div></section>
+<form id="entry"><div id="examples" hidden>
+<h2>Test offline phrases</h2><p>Choose an example or write your own. The demo matches English phrases on your device.</p>
+<label for="example">Try a phrase</label>
+<select id="example">
+<option value="">Choose an example…</option>
+<option>I feel happy today.</option>
+<option>Im tired</option>
+<option>I feel sad today.</option>
+<option>Everything is too loud right now. I just want somewhere quiet to decompress.</option>
+<option>I feel frustrated.</option>
+<option>I'm in love.</option>
+<option>I'm excited about tomorrow.</option>
+</select></div><label class="message-label" for="message">How are you feeling?<small>Write in English</small></label><textarea id="message" maxlength="2000" rows="3" required placeholder="Today I felt…"></textarea><div class="formline"><button type="submit">Find my world <span aria-hidden="true">→</span></button><button class="secondary" type="button" id="testToggle" aria-controls="examples" aria-expanded="false">Test phrases</button></div><p class="status" role="status"></p></form><p class="mode" id="mode"></p></div></div></section>
 <section class="wrap shelf"><div class="sectionhead"><h2>Inside the worlds</h2><a href="worlds.html">Explore all seven →</a></div><div class="cards"><a class="card" href="results.html?world=lanterns"><div class="thumb"><img src="art/lanterns.webp" loading="lazy" alt=""></div><div class="cardline"><h3>Lantern Lake</h3><span aria-hidden="true">↗</span></div><p>Paper lanterns rise above a castle reflected in still water.</p></a><a class="card" href="results.html?world=rain"><div class="thumb"><img src="art/rain.webp" loading="lazy" alt=""></div><div class="cardline"><h3>Rainwood</h3><span aria-hidden="true">↗</span></div><p>A light rain falls through a quiet grove and touches the pool below.</p></a><a class="card" href="results.html?world=beach"><div class="thumb"><img src="art/beach.webp" loading="lazy" alt=""></div><div class="cardline"><h3>First Light Beach</h3><span aria-hidden="true">↗</span></div><p>Face the open sea at sunrise as shallow waves wash over the sand.</p></a></div></section></main>
-<footer><div class="bar"><span>Emotional Worlds <span class="credit"> / Daria Zorkina</span></span><nav aria-label="Additional links"><a href="contact.html">Contact</a><a href="credits.html">Credits</a></nav></div></footer><script src="guide.js"></script><script src="main.js"></script></body></html>
+<footer><div class="bar"><span>Emotional Worlds <span class="credit"> / Daria Zorkina</span></span><nav aria-label="Additional links"><a href="contact.html">Contact</a><a href="credits.html">Credits</a></nav></div></footer><script src="guide.js?v=world-rules"></script><script src="main.js?v=form-controls"></script></body></html>

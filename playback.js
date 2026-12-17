@@ -1,4 +1,4 @@
-function connectPlayback(world, button, status, setMotion) {
+function connectPlayback(world, button, status, setMotion, musicOnly = false) {
   const audio = document.getElementById('worldMusic');
   audio.src = 'music/' + world + '.mp3';
   audio.volume = 0.6;
@@ -7,16 +7,16 @@ function connectPlayback(world, button, status, setMotion) {
   audio.addEventListener('playing', () => {
     started = true;
     button.disabled = false;
-    button.textContent = 'Pause';
+    button.textContent = musicOnly ? 'Turn music off' : 'Pause';
     status.textContent = '';
-    setMotion(true);
+    if (!musicOnly) setMotion(true);
   });
 
   audio.addEventListener('pause', () => {
     button.disabled = false;
-    button.textContent = started ? 'Resume' : 'Play scene with music';
+    button.textContent = musicOnly ? 'Turn music on' : (started ? 'Resume' : 'Play scene with music');
     status.textContent = '';
-    setMotion(false);
+    if (!musicOnly) setMotion(false);
   });
 
   button.onclick = async () => {

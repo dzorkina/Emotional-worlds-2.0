@@ -205,6 +205,7 @@ function startWorld(stage, world) {
   }
   function loaded() {
     const ratio=painting.naturalWidth/painting.naturalHeight;
+    stage.style.setProperty('--cover-width', (ratio * 100) + 'dvh');
     stage.style.setProperty('--native',painting.naturalWidth+'px');
     stage.style.setProperty('--view-limit',(ratio*77)+'svh');
     resize();

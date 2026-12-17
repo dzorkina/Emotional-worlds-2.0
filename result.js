@@ -22,8 +22,17 @@ function openScene(){
   get('stage').dataset.world=id;
   get('sceneFeedback').href='feedback.html?'+new URLSearchParams({world:name});
   get('painting').src='art/'+(id==='sky'?'skyplate':id==='fair'?'festival':id)+'.webp';
+  const immersive = Object.hasOwn(sources, via);
+  if (immersive) {
+    document.body.classList.add('immersive');
+    const controls = get('sceneControls');
+    controls.hidden = false;
+    controls.append(get('playStatus'), get('motion'));
+    get('motion').textContent = 'Turn music on';
+  }
   const setMotion = startWorld(get('stage'),id);
-  connectPlayback(id, get('motion'), get('playStatus'), setMotion);
+  if (immersive) setMotion(true);
+  connectPlayback(id, get('motion'), get('playStatus'), setMotion, immersive);
 }
 if(!Object.hasOwn(guide.worlds,id)){get('empty').hidden=false;}
 else if(via==='support'){
