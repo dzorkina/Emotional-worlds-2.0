@@ -32,3 +32,37 @@ h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.07;color:var(--n
 }
 
 #playStatus:empty{display:none}
+
+.screenshot-viewer {
+  padding: 0;
+  border: 0;
+  max-width: 94vw;
+  max-height: 96vh;
+  background: transparent;
+}
+.screenshot-viewer::backdrop { background: rgba(12, 28, 44, .90); }
+.screenshot-toolbar { display: flex; justify-content: flex-end; }
+.screenshot-toolbar form { margin: 0; }
+.screenshot-toolbar button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: white;
+  font: 28px/1 sans-serif;
+  cursor: pointer;
+}
+.screenshot-toolbar button:focus-visible { outline: 1px solid white; outline-offset: -5px; }
+.screenshot-full {
+  display: block;
+  box-sizing: border-box;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(96vh - 44px);
+  border: 2px solid #487293;
+}

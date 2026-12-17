@@ -13,12 +13,12 @@ const sources = {
 function openScene(){
   get('support').hidden=true;
   get('gallery').hidden=false;
-  const [name,description]=guide.worlds[id];
+  const [name,description,visualDescription]=guide.worlds[id];
   document.title=name+' · Emotional Worlds';
   get('title').textContent=name;
   get('description').textContent=description;
   get('reason').textContent=Object.hasOwn(sources,via)?sources[via]:'';
-  get('stage').setAttribute('aria-label',description);
+  get('stage').setAttribute('aria-label',visualDescription);
   get('stage').dataset.world=id;
   get('sceneFeedback').href='feedback.html?'+new URLSearchParams({world:name});
   get('painting').src='art/'+(id==='sky'?'skyplate':id==='fair'?'festival':id)+'.webp';

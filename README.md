@@ -1,43 +1,21 @@
-**🌊 Emotional Worlds**
+# Emotional Worlds
 
-Emotional Worlds is an interactive web project that combines Computer Science + Design + Interactivity.
-The website allows users to type a short text, and an AI-based sentiment analyzer detects the emotional tone.
-Based on the result, the site plays a matching video background + audio soundscape to create an immersive emotional experience.
+## Open immediately
+Extract the entire ZIP and open index.html. This edition matches English phrases on the device. It needs no account, Python, or model download. Choose Worlds to explore without entering text. Feedback is sent only when submitted and needs internet access.
 
+## Run the model edition
+From this folder in a Python 3.11 environment:
 
-**🎯 Project Goals**
+    python -m pip install -r requirements.txt
+    python backend/server.py
 
-Explore how AI sentiment analysis can interpret human emotions.
-Show how multimedia environments (video + audio) influence perception and mood.
-Build a functional demo version as a proof of concept.
+Open http://127.0.0.1:5000. First use of the classifier downloads j-hartmann/emotion-english-distilroberta-base from Hugging Face. Later runs can reuse the model cache. On a phone on the same trusted Wi-Fi, run `python -m flask --app backend.server run --host=0.0.0.0` on the computer and use its LAN address on port 5000.
 
-**⚙️ Tech Stack**
+## Selection
+The Flask endpoint checks support phrases before classification. Otherwise it refines the pretrained model output with phrase rules. Both editions use the scene table in guide.js. The offline edition uses a small English vocabulary and defaults to Cloud Atlas if nothing matches. It cannot reproduce the predictions of DistilRoBERTa. Internal labels are kept out of the public scene descriptions. The support branch displays the notice first and opens the gentle joy world after acknowledgement.
 
-Python – sentiment analysis (NLTK, TextBlob, or HuggingFace models).
-JavaScript (React) – frontend for interactivity and rendering video/audio.
-HTML + CSS (Tailwind) – responsive design.
-GitHub Pages – hosting with real-time updates.
+## Art and interaction
+Seven landscapes ship as individual local paintings. The world viewer keeps the original aspect ratio and limits image enlargement on wide screens. Separate browser layers animate rain and ripples, shoreline foam, a sailboat, lanterns, a balloon and a festival Ferris wheel. The gondolas stay upright as the wheel turns. Pause motion freezes the current frame. The reduced-motion setting starts the scene paused. The About page includes the author's original prototype screenshots and diagram. Feedback uses the project's existing Formspree endpoint.
 
-**🚀 Features**
-
-User input → type a short text.
-AI analyzes → detects emotional keywords / sentiment.
-Output → pre-selected video + audio that match the emotion.
-Works on desktop, tablet, and mobile.
-
-**🔮 Future Plans**
-
-Replace keyword search with AI-driven sentiment/emotion analysis.
-Expand the database of emotional worlds.
-Add more interactivity (dynamic worlds, user navigation).
-Possible VR/AR integration.
-
-**📚 Research Base**
-
-Natural Language Processing (NLP) for sentiment analysis.
-Studies on how visual + auditory stimuli affect human emotions.
-Applications in psychology, relaxation, and digital art.
-
-**📝 Status**
-
-Currently in development: working on prototype + sentiment analysis integration.
+## Music and playback
+Each world has a local MP3 selected for the prototype. The full track repeats while the scene is playing. Press Play scene with music, then Pause or Resume. Music keeps playing when you switch tabs. Reduced motion keeps the painting still while the music plays. The soundtracks load in both the standalone and server editions.
