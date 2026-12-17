@@ -17,6 +17,13 @@ function offlineMatch(text) {
   if (guide.supportPatterns.some(pattern => new RegExp(pattern).test(normalized))) return {world:'sky',via:'support'};
   const clauses = normalized.split(/[.,;!?]|\bbut\b/).reverse();
   const negation = /\b(?:not|never|no longer|isn't|wasn't|don't)(?:\s+[\w']+){0,2}\s*$/;
+  for (const rule of guide.worldRules) {
+    const matches = rule.all.every(pattern => clauses.some(clause =>
+      Array.from(clause.matchAll(new RegExp('\\b(?:' + pattern + ')\\b', 'g')))
+        .some(match => !negation.test(clause.slice(0, match.index)))
+    ));
+    if (matches) return {world:rule.world, via:'phrase'};
+  }
   for (const clause of clauses) {
     for (const [label,pattern] of [...guide.refinements,...guide.previewRules]) {
       for(const match of clause.matchAll(new RegExp('\\b(?:'+pattern+')\\b','g'))) {

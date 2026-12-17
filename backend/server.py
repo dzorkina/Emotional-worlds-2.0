@@ -32,6 +32,22 @@ def map_emotion(label, text):
                     return category
     return label
 
+def choose_world(emotion, text):
+    clauses = re.split(r"[.,;!?]|\bbut\b", text.lower().replace("’", "'"))
+    negation = re.compile(r"\b(?:not|never|no longer|isn't|wasn't|don't)(?:\s+[\w']+){0,2}\s*$")
+
+    def has_cue(pattern):
+        return any(
+            not negation.search(clause[:match.start()])
+            for clause in clauses
+            for match in re.finditer(r"\b(?:" + pattern + r")\b", clause)
+        )
+
+    for rule in GUIDE["worldRules"]:
+        if all(has_cue(pattern) for pattern in rule["all"]):
+            return rule["world"]
+    return GUIDE["categories"].get(emotion, "sky")
+
 @app.post("/process-message")
 def process_message():
     data = request.get_json(silent=True) or {}
@@ -62,7 +78,7 @@ def process_message():
         return jsonify({"error": "The English model is unavailable. Try again or explore a sample."}), 503
     emotion = map_emotion(result["label"], text)
     score = float(result["score"])
-    world = GUIDE["categories"].get(emotion, "sky")
+    world = choose_world(emotion, text)
     prompt = GUIDE["worlds"][world][1]
 
     return jsonify({
@@ -83,7 +99,7 @@ def home():
 def assets(name):
     path = Path(name)
     if any(part.startswith(".") for part in path.parts) or path.suffix not in {
-        ".webp", ".html", ".css", ".js", ".png", ".jpeg", ".ico", ".webmanifest"
+        ".webp", ".html", ".css", ".js", ".png", ".jpeg", ".ico", ".webmanifest", ".mp3"
     }:
         abort(404)
     return send_from_directory(ROOT, name)
